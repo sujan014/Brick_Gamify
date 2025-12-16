@@ -1,4 +1,5 @@
 import clsx from 'clsx';
+import { RotateCw } from 'lucide-react';
 
 type buttonProps = {
   btnType: 'LEFT' | 'RIGHT' | 'BOTTOM' | 'TOP';
@@ -60,4 +61,28 @@ export const ArrowButton = ({
       ></button>
     );
   }
+};
+
+type RestartBtnProps = {
+  loading: boolean;
+  rst_callback: () => void;
+};
+export const RestartButton = ({
+  loading,
+  rst_callback: callback,
+}: RestartBtnProps) => {
+  return (
+    <button
+      className="w-36 m-2 bg-blue-700 text-white p-3 rounded-4xl"
+      onClick={callback}
+    >
+      {loading ? (
+        <>
+          Restarting <RotateCw className="inline-block mx-2 animate-spin" />
+        </>
+      ) : (
+        <>Restart</>
+      )}
+    </button>
+  );
 };

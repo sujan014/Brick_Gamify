@@ -5,8 +5,11 @@
   "scripts": {
     "dev": "next dev --webpack",
     "build": "next build --webpack",
-    "start": "next start",
+    "start": "next start -p $PORT",
     "lint": "eslint"
+  },
+  "engines": {
+    "node": ">=18.18"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",

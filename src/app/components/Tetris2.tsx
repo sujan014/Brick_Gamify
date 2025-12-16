@@ -10,8 +10,9 @@ import {
 import { useEffect, useRef, useState } from 'react';
 import { clearInterval } from 'timers';
 import { tetris_objects } from './tetrisObjects';
-import { ArrowButton } from './buttons';
+import { ArrowButton, RestartButton } from './buttons';
 import { tetrisObjType } from '../index/types';
+import { RotateCw } from 'lucide-react';
 
 type position = {
   row: number;
@@ -41,6 +42,7 @@ export default function Tetris() {
   const [myPoints, setMyPoints] = useState<number>(0);
   const [gameOver, setGameOver] = useState(false);
   const [gameStart, setGameStart] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [nextObj, setNextObj] = useState<tetrisObjType>({
     id: getRandomInt(0, tetris_objects.length),
     height: 1,
@@ -340,12 +342,18 @@ export default function Tetris() {
     }
   };
 
-  const handleGameStart = () => {
-    setGameStart((prev) => !prev);
-    setGameOver(false);
+  const handleRestart = () => {
+    setLoading(true);
+    setTimeout(() => {
+      setLoading(false);
+      setGameStart((prev) => !prev);
+      setGameOver(false);
+    }, 2000);
+    // setGameStart((prev) => !prev);
+    // setGameOver(false);
   };
   return (
-    <div className="pt-2 lg:pt-5 min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
+    <div className="pt-2 lg:pt-5 min-h-screen items-center justify-center font-sans dark:bg-black">
       <div className="flex flex-col lg:grid grid-cols-3">
         <div className="flex flex-col mx-auto">
           <h1 className="text-3xl text-center font-bold text-cyan-900">
@@ -448,6 +456,15 @@ export default function Tetris() {
                 })}
               </div>
             ))}
+            {gameOver ? (
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40vw] h-[40vh] flex flex-col justify-center items-center bg-white mx-auto rounded-2xl border">
+                <h1 className="text-red-700 text-4xl">Game over</h1>
+                <p className="text-red-700 text-2xl">
+                  Total points: {String(myPoints).padStart(4, '0')}
+                </p>
+                <RestartButton loading={loading} rst_callback={handleRestart} />
+              </div>
+            ) : null}
           </div>
           <div className="lg:hidden mt-5 h-[180px] w-[180px] p-2 mx-auto rounded-full border-2 border-black flex flex-col items-center justify-between">
             <ArrowButton btnType="TOP" isActive={false} clickHandle={moveUp} />
@@ -470,18 +487,6 @@ export default function Tetris() {
               clickHandle={moveDown}
             />
           </div>
-          {gameOver ? (
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40vw] h-[40vh] flex flex-col justify-center items-center bg-white mx-auto rounded-2xl border">
-              <h1 className="text-red-700 text-4xl">Game over</h1>
-              <p className="text-red-700 text-2xl">Total points: {myPoints}</p>
-              <button
-                className="bg-gray-700 text-white p-3 rounded-4xl"
-                onClick={handleGameStart}
-              >
-                Restart
-              </button>
-            </div>
-          ) : null}
         </div>
       </div>
     </div>

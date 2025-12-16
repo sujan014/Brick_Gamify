@@ -5,7 +5,6 @@ export default function Home() {
     <div className="">
       <main className="">
         <Game_Icons />
-        {/* <Tetris /> */}
       </main>
     </div>
   );
